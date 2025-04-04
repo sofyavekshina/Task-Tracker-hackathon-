@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+        <!-- Левая колонка: Аватар и основная информация -->
+        <div class="col-md-4 text-center">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Аватар (можно добавить позже) -->
+                    <div class="mb-3">
+                        <i class="fas fa-user-circle fa-5x text-secondary"></i>
+                    </div>
+
+                    <!-- Имя пользователя -->
+                    <h3 class="card-title">{{ user.username }}</h3>
+
+                    <!-- Дополнительная информация -->
+                    <p class="text-muted">
+                        {% if user.first_name or user.last_name %}
+                            {{ user.first_name }} {{ user.last_name }}
+                        {% else %}
+                            Имя не указано
+                        {% endif %}
+                    </p>
+
+                    <!-- Email -->
+                    <p class="text-muted">
+                        <i class="fas fa-envelope me-2"></i>{{ user.email }}
+                    </p>
+
+                    <!-- Дата регистрации -->
+                    <p class="text-muted small">
+                        <i class="fas fa-calendar-alt me-2"></i>
+                        Зарегистрирован: {{ user.date_joined|date:"Y-m-d" }}
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Правая колонка: Дополнительная информация -->
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">О себе</h5>
+                    <p class="card-text">
+                        {% if user.userprofile.bio %}
+                            {{ user.userprofile.bio }}
+                        {% else %}
+                            Пользователь пока не добавил информацию о себе.
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Список задач пользователя -->
+            <div class="card mt-4 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">Задачи</h5>
+                    <ul class="list-group">
+                        {% for task in user.tasks.all %}
+                        <li class="list-group-item">
+                            <a href="#" class="text-decoration-none">
+                                {{ task.description }}
+                            </a>
+                            <span class="badge bg-secondary">{{ task.get_status_display }}</span>
+                        </li>
+                        {% empty %}
+                        <li class="list-group-item">Задачи не найдены.</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
