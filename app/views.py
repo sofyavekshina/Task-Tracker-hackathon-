@@ -156,11 +156,10 @@ def edit_task(request, id): pass
 def view_comments(request, id):
     context = {}
     task = Task.objects.get(id = id)
-    forms = get_comments(task)
+    forms = Comment.objects.filter(task = task)
     context["forms"] = forms
     context["id"] = id
     if request.method == "POST":
-        print(123)
         try:
             data = json.loads(request.body)
             task = Task.objects.get(id = id)

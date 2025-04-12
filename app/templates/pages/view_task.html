@@ -6,4 +6,6 @@
     <span>Дедлайн: {{ task.deadline }}</span>
     <hr>
     <a href="{% url 'edit_task' id=id %}">Редактировать задачу</a>
+    <hr>
+    <a href="{% url 'comments' id=id %}">К комментариям</a>
 {% endblock %}

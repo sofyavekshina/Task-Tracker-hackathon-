@@ -15,6 +15,7 @@ from app.models import User, Task, Comment
 
 from datetime import datetime
 def add_all():
+    
     user = User()
     user.save()
     task1 = Task(name="Task1", description = "Lorem ipsum dolor sit amet, consectetur adipiscing elit", deadline = datetime.now(), assignee=user)
