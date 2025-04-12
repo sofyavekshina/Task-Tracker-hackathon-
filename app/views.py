@@ -151,7 +151,27 @@ def create_task(request, id):
     context["form"] = MakeTaskForm()
     return render(request, "pages/create_task.html", context)
 
-def edit_task(request, id): pass
+def edit_task(request, id):
+    context = {}
+    task = Task.objects.get(id=id)
+    context["task"] = Task.objects.get(id=id)
+    if request.method == "POST":
+        if request.POST.get("action") == "delete":
+            task.delete()
+            return redirect("/")    # <- !!!
+        task.name = request.POST.get("name")
+        task.description = request.POST.get("description")
+        assignee_id = request.POST.get("assignee")
+        task.assignee = User.objects.get(id = assignee_id)
+        task.deadline = request.POST.get("deadline")
+        task.save()
+        return redirect("/", id)     # <- !!!
+    initial_values = {"name": task.name, "description": task.description,
+                    "assignee" : task.assignee, "deadline" : task.deadline
+            }
+    context["form"] = MakeTaskForm(initial=initial_values)
+    return render(request, "pages/edit_task.html", context)
+
 
 def view_comments(request, id):
     context = {}
