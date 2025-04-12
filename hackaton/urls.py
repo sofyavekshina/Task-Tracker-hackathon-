@@ -10,4 +10,6 @@ urlpatterns = [
     path("accounts/registration/", views.register, name="registration"),
     path("accounts/logout/", views.logout_user, name="logout"),
     path("accounts/profile/", views.profile, name="profile"),
+    path("tasks/<int:id>/comments", views.view_comments, name="comments"),
+    #path("tasks/<int:id>/write_comment", views.write_comment, name="to_comment"),
 ]

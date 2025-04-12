@@ -22,4 +22,4 @@ class Comment(models.Model):
     task = models.ForeignKey(to = Task, on_delete=models.CASCADE)
 
 def get_comments(task : Task = None) -> list[Comment]:
-    return Comment.objects.using("test").filter(task = task)
+    return Comment.objects.filter(task = task)
