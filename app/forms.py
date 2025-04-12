@@ -34,9 +34,10 @@ class MakeTeamForm(forms.Form):
 class MakeTaskForm(forms.Form):
     name = forms.CharField(max_length=50, required=True, label="Имя")
     description = forms.CharField(widget=forms.Textarea(attrs={"rows": 5}), required=True, label="Описание")
-    deadline = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}),
+    deadline = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'),
         required=False,
-        label="Крайний срок")
+        label="Крайний срок",
+        input_formats=['Y-m-d'])
     assignee = forms.ModelChoiceField(queryset=User.objects.all(), label="Назначить работника")
     class Meta:
         model = Task
