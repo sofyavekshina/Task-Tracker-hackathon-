@@ -6,7 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.urls import reverse
 
-from app.forms import UserRegistrationForm
+from app.forms import UserRegistrationForm, MakeTeamForm
+from app.models import Team, Participant, User
 
 
 def get_menu_context():
@@ -14,7 +15,12 @@ def get_menu_context():
         (
             "Home",
             reverse("home"),
-        ),  # reverse() - получает url по названию страницы (urls.py)
+        ),
+        (
+            "My Teams",
+            reverse("teams"),
+        ),
+        ("Create Team", reverse("create_team")),
     ]
 
 
@@ -58,3 +64,61 @@ def profile(request: WSGIRequest):
     elif request.method == "POST":
         pass
     return render(request, "registration/profile.html", context)
+
+
+@login_required
+def my_teams(request: WSGIRequest):
+    context = {"menu": get_menu_context()}
+    context["teams"] = Team.objects.filter(users=request.user)
+    return render(request, "my_teams.html", context)
+
+
+@login_required
+def create_team(request: WSGIRequest):
+    context = {"menu": get_menu_context()}
+    if request.method == "POST":
+        team = Team(
+            name=request.POST.get("name"), description=request.POST.get("description")
+        )
+        team.save()
+        participant = Participant(team=team, user=request.user)
+        participant.save()
+        return redirect("team", pk=team.id)
+    context["form"] = MakeTeamForm()
+    return render(request, "create_team.html", context)
+
+
+@login_required
+def edit_team(request: WSGIRequest, pk: int):
+    context = {"menu": get_menu_context()}
+    team_target = Team.objects.get(id=pk)
+    context["team"] = Team.objects.get(id=pk)
+    if request.method == "POST":
+        if request.POST.get("action") == "delete":
+            team_target.delete()
+            return redirect("teams")
+        team_target.name = request.POST.get("name")
+        team_target.description = request.POST.get("description")
+        team_target.save()
+        users = request.POST.get("items")
+        for user in users.split(","):
+            user_model = User.objects.filter(username=user)
+            if user_model:
+                participant = Participant(
+                    team=team_target, user=User.objects.get(username=user)
+                )
+                participant.save()
+        return redirect("team", pk)
+    initial_values = {"name": team_target.name, "description": team_target.description}
+    context["form"] = MakeTeamForm(initial=initial_values)
+    return render(request, "edit_team.html", context)
+
+
+@login_required
+def team(request: WSGIRequest, pk: int):
+    context = {"menu": get_menu_context()}
+    team_target = Team.objects.get(id=pk)
+    context["team"] = team_target
+    context["users"] = team_target.users.all()
+    print(context["users"])
+    return render(request, "team.html", context)

@@ -10,4 +10,8 @@ urlpatterns = [
     path("accounts/registration/", views.register, name="registration"),
     path("accounts/logout/", views.logout_user, name="logout"),
     path("accounts/profile/", views.profile, name="profile"),
+    path("team/", views.my_teams, name="teams"),
+    path("team/<int:pk>", views.team, name="team"),
+    path("team/create/", views.create_team, name="create_team"),
+    path("team/<int:pk>/edit", views.edit_team, name="edit_team"),
 ]

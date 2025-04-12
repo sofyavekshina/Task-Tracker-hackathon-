@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+  <h1>{{ team.name }}</h1>
+  <p>{{ team.description }}</p>
+  <span>{{ team.creation_date }}</span>
+  <a href="{% url 'edit_team' team.id %}">Edit</a>
+  <ul>
+    {% for user in users %}
+      <li>{{ user }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
