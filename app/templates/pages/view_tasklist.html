@@ -6,7 +6,7 @@
     <hr>
     {% for task in tasks %}
         <div>
-            <h4>f{{task.name}}</h4>
+            <a href="{% url 'task' id %}">{{ task.name }}</a>
             <h5>{{task.assigne}}</h5>
             <small>f{{task.deadline}}</small>
         </div>

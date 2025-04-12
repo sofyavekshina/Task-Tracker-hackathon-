@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{ task.name }}</h1>
+    <p>{{ task.description }}</p>
+    <p>Ответсвенный: {{ task.assignee }}</p>
+    <span>Дедлайн: {{ task.deadline }}</span>
+    <hr>
+    <a href="{% url 'edit_task' id=id %}">Редактировать задачу</a>
+{% endblock %}
