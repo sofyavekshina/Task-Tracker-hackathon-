@@ -6,8 +6,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.urls import reverse
 
-from app.forms import UserRegistrationForm, MakeTeamForm
-from app.models import Team, Participant, User
+from app.forms import UserRegistrationForm, MakeTeamForm, MakeTaskForm
+from app.models import Team, Participant, User, Task
 
 
 def get_menu_context():
@@ -122,3 +122,31 @@ def team(request: WSGIRequest, pk: int):
     context["users"] = team_target.users.all()
     print(context["users"])
     return render(request, "team.html", context)
+
+
+
+def task_list(request, id):
+    context = {}
+    team = Team.objects.get(id = id)
+    tasks = Task.objects.filter(team = team)
+    context["tasks"] = tasks
+    context["id"] = id
+    return render(request, "pages/view_tasklist.html", context)
+
+def view_task(request, id): pass
+
+def create_task(request, id): 
+    context = {}
+    if request.method == "POST":
+        assignee_id = request.POST.get("assignee")
+        task = Task(
+            name=request.POST.get("name"), description=request.POST.get("description"), 
+            assignee = User.objects.get(id = assignee_id), deadline = request.POST.get("deadline"),
+            team = Team.objects.get(id = id)
+        )
+        task.save()
+        return redirect(f"/team/{id}/tasks")
+    context["form"] = MakeTaskForm()
+    return render(request, "pages/create_task.html", context)
+
+def edit_task(request, id): pass

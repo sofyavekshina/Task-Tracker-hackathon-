@@ -17,3 +17,11 @@ class Team(models.Model):
 class Participant(models.Model):
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
     team = models.ForeignKey(to=Team, on_delete=models.CASCADE)
+
+class Task(models.Model):
+    name = models.CharField(max_length = 50)
+    description = models.CharField(max_length = 200)
+    #status
+    deadline = models.DateTimeField()
+    assignee = models.ForeignKey(to = User, on_delete=models.SET_NULL, null = True)
+    team = models.ForeignKey(to = Team, on_delete=models.CASCADE) 
