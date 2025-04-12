@@ -120,7 +120,6 @@ def team(request: WSGIRequest, pk: int):
     team_target = Team.objects.get(id=pk)
     context["team"] = team_target
     context["users"] = team_target.users.all()
-    print(context["users"])
     return render(request, "team.html", context)
 
 
@@ -133,7 +132,12 @@ def task_list(request, id):
     context["id"] = id
     return render(request, "pages/view_tasklist.html", context)
 
-def view_task(request, id): pass
+def view_task(request, id):
+    context = {}
+    task = Task.objects.get(id=id)
+    context["task"] = task
+    context["id"] = id
+    return render(request, "pages/view_task.html", context)
 
 def create_task(request, id): 
     context = {}
