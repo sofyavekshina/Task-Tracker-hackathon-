@@ -20,4 +20,6 @@ urlpatterns = [
     path("task/<int:id>", views.view_task, name="task"),
     path("team/<int:id>/task/create/", views.create_task, name="create_task"),
     path("task/<int:id>/edit", views.edit_task, name="edit_task"),
+
+    path("tasks/<int:id>/comments", views.view_comments, name="comments"),
 ]

@@ -1,11 +1,10 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
-
+from datetime import datetime
 
 class User(AbstractUser):
     is_moderator = models.BooleanField(default=False)
     is_admin = models.BooleanField(default=False)
-
 
 class Team(models.Model):
     users = models.ManyToManyField(to=User, through="Participant")
@@ -25,3 +24,13 @@ class Task(models.Model):
     deadline = models.DateTimeField()
     assignee = models.ForeignKey(to = User, on_delete=models.SET_NULL, null = True)
     team = models.ForeignKey(to = Team, on_delete=models.CASCADE) 
+
+
+class Comment(models.Model):
+    text = models.CharField(max_length = 200)
+    time = models.DateTimeField(auto_now_add = True)
+    author = models.ForeignKey(to = User, on_delete=models.SET_NULL, null = True)
+    task = models.ForeignKey(to = Task, on_delete=models.CASCADE)
+
+def get_comments(task : Task = None) -> list[Comment]:
+    return Comment.objects.filter(task = task)
