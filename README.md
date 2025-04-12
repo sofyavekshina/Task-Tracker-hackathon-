@@ -73,3 +73,22 @@ fuser -k 8000/tcp
 ```bash
 python manage.py createsuperuser
 ```
+
+> Server certificate verification failed. CAfile: /etc/ssl/certs/ca-certificates.crt CRLfile: none
+
+На уровне системы
+```bash
+git config --global http.sslverify false
+```
+
+На уровне терминала
+```bash
+export GIT_SSL_NO_VERIFY=1
+```
+
+## Проверка качества кода
+
+```bash
+pip install pylint
+pylint --disable=C0114,R0903,C0116,C0115,R0901 **/*.py
+```
