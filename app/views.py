@@ -129,7 +129,13 @@ def edit_team(request: WSGIRequest, pk: int):
     context = {"menu": get_menu_context(request.user)}
     team_target = Team.objects.get(id=pk)
     context["team"] = Team.objects.get(id=pk)
-    context["in_team"] = True if request.user in team_target.users.all() else None
+    context["in_team"] = (
+        True
+        if request.user in team_target.users.all()
+        or request.user.is_superuser
+        or request.user.is_admin
+        else None
+    )
     if request.method == "POST":
         if request.POST.get("action") == "delete":
             team_target.delete()
