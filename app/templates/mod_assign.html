@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block extra_js %}
+  {% load static %}
+  <script src="{% static 'js/mod_assign.js' %}"></script>
+{% endblock %}
+{% block content %}
+  <h1>Добавление модераторов</h1>
+  <input type="text" id="visibleInput" placeholder="Введите имя здесь..." onkeydown="handleKeyDown(event)" />
+  <ul id="itemList"></ul>
+  <form method="post">
+    {% csrf_token %}
+    <input type="hidden" id="hiddenField" name="items" />
+    <button type="submit">Добавить модератора(-ов)</button>
+  </form>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for mod in moderators %}
+        <th scope="row">{{ mod.username }}</th>
+        {% if mod.is_admin %}
+          <td>Admin</td>
+        {% elif mod.is_moderator %}
+          <td>Moderator</td>
+        {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -6,14 +6,27 @@
 
 {% block content %}
   <h1>Редактирование команды</h1>
-  <input type="text" id="visibleInput" placeholder="Введите текст здесь..." onkeydown="handleKeyDown(event)" />
+  <input type="text" id="visibleInput" placeholder="Введите имя здесь..." onkeydown="handleKeyDown(event)" />
   <ul id="itemList"></ul>
 
   <form method="post">
     {% csrf_token %}
-    {{ form.as_p }}
+    {% if in_team %}
+      {{ form.as_p }}
+    {% endif %}
     <input type="hidden" id="hiddenField" name="items" />
     <button name="action" type="submit" value="submit">Изменить команду</button>
-    <button name="action" type="delete" value="delete">Удалить команду</button>
+    {% if in_team %}
+      <button name="action" type="delete" value="delete">Удалить команду</button>
+    {% endif %}
+    {% if user.is_staff %}
+      <ul>
+        {% for user in users %}
+          <li>
+            {{ user.username }} <button name="action" type="delete_user" value="{{ user.username }}">Удалить</button>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </form>
 {% endblock %}

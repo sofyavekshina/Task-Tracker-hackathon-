@@ -5,6 +5,7 @@ from app import views
 
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("mod_assign/", views.mod_assign, name="mod_assing"),
     path("", views.index_page, name="home"),
     path("accounts/login/", login_views.LoginView.as_view(), name="login"),
     path("accounts/registration/", views.register, name="registration"),
@@ -12,6 +13,7 @@ urlpatterns = [
     path("accounts/profile/", views.profile, name="profile"),
     path("team/", views.my_teams, name="teams"),
     path("team/<int:pk>", views.team, name="team"),
+    path("team/all", views.all_team, name="all_teams"),
     path("team/create/", views.create_team, name="create_team"),
     path("team/<int:pk>/edit", views.edit_team, name="edit_team"),
 ]
