@@ -3,6 +3,7 @@ from django.core.handlers.wsgi import WSGIRequest
 
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.views import LoginView
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.db.models import Q
@@ -71,6 +72,13 @@ def register(request: WSGIRequest):
         form = UserRegistrationForm()
         context["form"] = form
     return render(request, "registration/register.html", context)
+
+
+class CustomLoginView(LoginView):
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context["menu"] = get_menu_context(self.request.user)
+        return context
 
 
 @login_required

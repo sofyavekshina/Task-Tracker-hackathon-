@@ -1,5 +1,4 @@
 from django.contrib import admin
-from django.contrib.auth import views as login_views
 from django.urls import path, include
 from app import views
 
@@ -7,7 +6,7 @@ urlpatterns = [
     path("admin/", admin.site.urls),
     path("mod_assign/", views.mod_assign, name="mod_assing"),
     path("", views.index_page, name="home"),
-    path("accounts/login/", login_views.LoginView.as_view(), name="login"),
+    path("accounts/login/", views.CustomLoginView.as_view(), name="login"),
     path("accounts/registration/", views.register, name="registration"),
     path("accounts/logout/", views.logout_user, name="logout"),
     path("accounts/profile/", views.profile, name="profile"),
