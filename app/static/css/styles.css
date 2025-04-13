@@ -1,0 +1,83 @@
+/* Основной стиль страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f7f9fc;
+    color: #333;
+    margin: 0;
+    padding: 0 2rem;
+}
+
+/* Заголовки */
+h1, h2, h3 {
+    color: #2c3e50;
+    margin-bottom: 1rem;
+}
+
+/* Ссылки как кнопки */
+a.button-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+a.button-link:hover {
+    background-color: #2980b9;
+}
+
+a.button-link-redirect {
+    display: inline-block;
+    padding: 0.2rem 0.7rem;
+    margin: 0.2rem 0;
+    background-color: #8ccbf5;
+    color: white;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+a.button-link-redirect:hover {
+    background-color: #4e9fd4;
+}
+
+/* Таблицы */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #ecf0f1;
+    font-weight: bold;
+}
+
+/* Дата */
+input[type="date"] {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Хедер */
+header {
+    background-color: #2c3e50;
+    color: white;
+    padding: 1rem 2rem;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+}
