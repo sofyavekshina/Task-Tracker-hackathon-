@@ -59,7 +59,7 @@ def only_for_staff_page(request: WSGIRequest):
 def profile(request: WSGIRequest):
     context = {"menu": get_menu_context()}
     if request.method == "GET":
-        pass
+        context["tasks"] = Task.objects.filter(assignee=request.user)
     elif request.method == "POST":
         pass
     return render(request, "registration/profile.html", context)
@@ -123,7 +123,7 @@ def team(request: WSGIRequest, pk: int):
 
 
 def task_list(request, id):
-    context = {}
+    context = {"menu": get_menu_context()}
     team = Team.objects.get(id = id)
     tasks = Task.objects.filter(team = team)
     context["tasks"] = tasks
@@ -131,14 +131,14 @@ def task_list(request, id):
     return render(request, "pages/view_tasklist.html", context)
 
 def view_task(request, id):
-    context = {}
+    context = {"menu": get_menu_context()}
     task = Task.objects.get(id=id)
     context["task"] = task
     context["id"] = id
     return render(request, "pages/view_task.html", context)
 
 def create_task(request, id): 
-    context = {}
+    context = {"menu": get_menu_context()}
     if request.method == "POST":
         assignee_id = request.POST.get("assignee")
         task = Task(
@@ -152,7 +152,7 @@ def create_task(request, id):
     return render(request, "pages/create_task.html", context)
 
 def edit_task(request, id):
-    context = {}
+    context = {"menu": get_menu_context()}
     task = Task.objects.get(id=id)
     context["task"] = Task.objects.get(id=id)
     if request.method == "POST":
@@ -174,7 +174,7 @@ def edit_task(request, id):
 
 
 def view_comments(request, id):
-    context = {}
+    context = {"menu": get_menu_context()}
     task = Task.objects.get(id = id)
     forms = Comment.objects.filter(task = task)
     context["forms"] = forms
@@ -189,4 +189,3 @@ def view_comments(request, id):
         except json.JSONDecodeError:
             return JsonResponse({"error": "Неверный JSON"}, status=400)
     return render(request, "pages/comments.html", context)
-
