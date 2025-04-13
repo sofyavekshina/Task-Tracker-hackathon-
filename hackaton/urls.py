@@ -22,4 +22,10 @@ urlpatterns = [
     path("task/<int:id>/edit", views.edit_task, name="edit_task"),
 
     path("task/<int:id>/comments", views.view_comments, name="comments"),
+    """
+    path("status/create", views.create_status, name="create_status"),
+    path("statuses", views.status_list, name = "status_list")
+    path("status/<int:id>", views.view_status, name = "view_status")
+    path("status/<int:id>/edit", views.edit_status, name = "edit_status")
+    """
 ]

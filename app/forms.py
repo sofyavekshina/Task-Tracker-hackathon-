@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import User, Team, Task
+from .models import User, Team, Task, Stat
 
 
 class UserRegistrationForm(UserCreationForm):
@@ -42,3 +42,11 @@ class MakeTaskForm(forms.Form):
     class Meta:
         model = Task
         fields = ["name", "description", "assignee", "deadline"]
+
+class MakeStatusForm(forms.Form):
+    name = forms.CharField(max_length=64, required=True, label="Name")
+    #color
+
+    class Meta:
+        model = Status
+        fields = ["name", "description"]

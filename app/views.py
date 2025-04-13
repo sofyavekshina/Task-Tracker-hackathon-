@@ -5,7 +5,7 @@ from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.urls import reverse
-from app.forms import UserRegistrationForm, MakeTeamForm, MakeTaskForm
+from app.forms import UserRegistrationForm, MakeTeamForm, MakeTaskForm, MakeStatusForm
 from app.models import *
 from django.http import HttpResponse, JsonResponse, HttpRequest, Http404
 
@@ -189,3 +189,51 @@ def view_comments(request, id):
         except json.JSONDecodeError:
             return JsonResponse({"error": "Неверный JSON"}, status=400)
     return render(request, "pages/comments.html", context)
+
+
+def create_status(request):
+    context = {"menu": get_menu_context()}
+    if request.method == "POST":
+        status = Status(
+            name=request.POST.get("name"), description=request.POST.get("description"), 
+        )
+        status.save()
+        return redirect(f"/statuses")
+    context["form"] = MakeStatusForm()
+    return render(request, "pages/create_status.html", context)
+
+def status_list(request):
+    context = {"menu": get_menu_context()}
+    statuses = Status.objects.all()
+    context["statuses"] = statuses
+    return render(request, "pages/view_statuslist.html", context)
+
+def view_status(request, id):
+    context = {"menu": get_menu_context()}
+    status = Status.objects.get(id=id)
+    context["status"] = status
+    context["id"] = id
+    return render(request, "pages/view_status.html", context)
+
+def edit_status(request, id):
+    context = {"menu": get_menu_context()}
+    status = Status.objects.get(id=id)
+    context["status"] = Status.objects.get(id=id)
+    if request.method == "POST":
+        if request.POST.get("action") == "delete":
+            status.delete()
+            return redirect("statuses")    # <- !!!
+        status.name = request.POST.get("name")
+        #color
+        status.save()
+        return redirect("statuses", id)     # <- !!!
+    initial_values = {"name": status.name}
+    context["form"] = MakeStatusForm(initial=initial_values)
+    return render(request, "pages/edit_status.html", context)
+
+"""
+    path("status/create", views.create_status, name="create_status"),
+    path("statuses", views.status_list, name = "status_list")
+    path("status/<int:id>", views.view_status, name = "view_status")
+    path("status/<int:id>/edit", views.edit_status, name = "edit_status")
+"""
