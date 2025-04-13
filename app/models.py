@@ -17,10 +17,17 @@ class Participant(models.Model):
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
     team = models.ForeignKey(to=Team, on_delete=models.CASCADE)
 
+class Status(models.Model):
+    name = models.CharField(max_length = 32)
+    #color
+
+    def __str__(self):
+        return self.name
+
 class Task(models.Model):
     name = models.CharField(max_length = 50)
     description = models.CharField(max_length = 200)
-    #status
+    status = models.ForeignKey(to=Status, on_delete=models.SET_NULL, null = True)
     deadline = models.DateTimeField()
     assignee = models.ForeignKey(to = User, on_delete=models.SET_NULL, null = True)
     team = models.ForeignKey(to = Team, on_delete=models.CASCADE) 
@@ -31,4 +38,3 @@ class Comment(models.Model):
     time = models.DateTimeField(auto_now_add = True)
     author = models.ForeignKey(to = User, on_delete=models.SET_NULL, null = True)
     task = models.ForeignKey(to = Task, on_delete=models.CASCADE)
-
