@@ -37,8 +37,7 @@ class TeamViewSet(viewsets.ModelViewSet):
         user = self.request.user
         if user.is_staff:
             return Team.objects.all()
-        else:
-            return Team.objects.filter(users=user)
+        return Team.objects.filter(users=user)
 
 
 class UserViewSet(viewsets.ModelViewSet):
@@ -91,13 +90,12 @@ def mod_assign(request: WSGIRequest):
     if request.method == "POST":
         users = request.POST.get("items")
         for username in users.split(","):
-            try:
+            user_model = User.objects.filter(username=username)
+            if user_model:
                 user = User.objects.get(username=username)
                 user.is_moderator = True
                 user.is_staff = True
                 user.save()
-            except Exception:
-                continue
     context["moderators"] = User.objects.filter(Q(is_admin=True) | Q(is_moderator=True))
     return render(request, "mod_assign.html", context)
 
@@ -131,16 +129,16 @@ def all_team(request: WSGIRequest):
 def create_team(request: WSGIRequest):
     context = {"menu": get_menu_context(request.user)}
     if request.method == "POST":
-        team = Team(
+        team_target = Team(
             name=request.POST.get("name"),
             description=request.POST.get("description"),
             owner=request.user,
         )
-        team.save()
+        team_target.save()
         if not request.user.is_staff or not "no_users" in request.POST:
-            participant = Participant(team=team, user=request.user)
+            participant = Participant(team=team_target, user=request.user)
             participant.save()
-        return redirect("team", pk=team.id)
+        return redirect("team", pk=team_target.id)
     context["form"] = MakeTeamForm()
     return render(request, "create_team.html", context)
 
@@ -161,25 +159,24 @@ def edit_team(request: WSGIRequest, pk: int):
         if request.POST.get("action") == "delete":
             team_target.delete()
             return redirect("teams")
-        elif request.POST.get("action") == "submit":
+        if request.POST.get("action") == "submit":
             if not request.user.is_staff or request.user in team_target.users.all():
                 team_target.name = request.POST.get("name")
                 team_target.description = request.POST.get("description")
                 team_target.save()
             users = request.POST.get("items")
-            for user in users.split(","):
-                user_model = User.objects.filter(username=user)
+            for username in users.split(","):
+                user_model = User.objects.filter(username=username)
                 if user_model:
                     participant = Participant(
-                        team=team_target, user=User.objects.get(username=user)
+                        team=team_target, user=User.objects.get(username=username)
                     )
                     participant.save()
             return redirect("team", pk)
-        else:
-            user = User.objects.get(username=request.POST.get("action"))
-            participant = Participant.objects.get(team=team_target, user=user)
-            participant.delete()
-            return redirect("team", pk)
+        user = User.objects.get(username=request.POST.get("action"))
+        participant = Participant.objects.get(team=team_target, user=user)
+        participant.delete()
+        return redirect("team", pk)
     initial_values = {"name": team_target.name, "description": team_target.description}
     context["form"] = MakeTeamForm(initial=initial_values)
     context["users"] = team_target.users.all()
