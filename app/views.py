@@ -324,3 +324,6 @@ def edit_status(request, id):
     initial_values = {"name": status.name}
     context["form"] = MakeStatusForm(initial=initial_values)
     return render(request, "status/edit_status.html", context)
+
+
+# FINALE
