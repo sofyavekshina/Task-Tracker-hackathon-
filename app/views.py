@@ -10,7 +10,13 @@ from django.db.models import Q
 from django.http import HttpResponse, JsonResponse, HttpRequest, Http404
 from rest_framework import viewsets
 
-from app.serializers import TeamSerializer, UserSerializer
+from app.serializers import (
+    TeamSerializer,
+    UserSerializer,
+    TaskSerializer,
+    StatusSerializer,
+    CommentSerializer,
+)
 from app.permissions import IsStaff, IsStaffOrReadOnly
 from app.forms import UserRegistrationForm, MakeTeamForm, MakeTaskForm, MakeStatusForm
 from app.models import Team, Participant, User, Task, Status, Comment
@@ -29,23 +35,37 @@ def get_menu_context(user: User):
         ("Create Team", reverse("create_team")),
     ]
     if user.is_staff:
-        links.append("All Teams", reverse("all_teams"))
+        links.append(("All Teams", reverse("all_teams")))
     return links
 
 
 class TeamViewSet(viewsets.ModelViewSet):
+    queryset = Team.objects.all()
     serializer_class = TeamSerializer
-
-    def get_queryset(self):
-        user = self.request.user
-        if user.is_staff:
-            return Team.objects.all()
-        return Team.objects.filter(users=user)
+    permission_classes = [IsStaff]
 
 
 class UserViewSet(viewsets.ModelViewSet):
     queryset = User.objects.all()
     serializer_class = UserSerializer
+    permission_classes = [IsStaff]
+
+
+class StatusViewSet(viewsets.ModelViewSet):
+    queryset = Status.objects.all()
+    serializer_class = StatusSerializer
+    permission_classes = [IsStaff]
+
+
+class TaskViewSet(viewsets.ModelViewSet):
+    queryset = Task.objects.all()
+    serializer_class = TaskSerializer
+    permission_classes = [IsStaff]
+
+
+class CommentViewSet(viewsets.ModelViewSet):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
     permission_classes = [IsStaff]
 
 
