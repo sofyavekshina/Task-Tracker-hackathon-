@@ -8,7 +8,12 @@ class User(AbstractUser):
 
 
 class Team(models.Model):
-    users = models.ManyToManyField(to=User, through="Participant")
+    users = models.ManyToManyField(
+        to=User, through="Participant", related_name="team_users"
+    )
+    owner = models.ForeignKey(
+        to=User, on_delete=models.CASCADE, related_name="team_owner"
+    )
     name = models.CharField(max_length=64)
     description = models.TextField(max_length=1024)
     creation_date = models.DateTimeField(auto_now_add=True)
