@@ -147,10 +147,12 @@ def create_team(request: WSGIRequest):
 def edit_team(request: WSGIRequest, pk: int):
     context = {"menu": get_menu_context(request.user)}
     team_target = Team.objects.get(id=pk)
+    if request.user != team_target.owner and not request.user.is_staff:
+        return redirect("team", pk)
     context["team"] = Team.objects.get(id=pk)
-    context["in_team"] = (
+    context["access"] = (
         True
-        if request.user in team_target.users.all()
+        if request.user == team_target.owner
         or request.user.is_superuser
         or request.user.is_admin
         else None
@@ -174,8 +176,9 @@ def edit_team(request: WSGIRequest, pk: int):
                     participant.save()
             return redirect("team", pk)
         user = User.objects.get(username=request.POST.get("action"))
-        participant = Participant.objects.get(team=team_target, user=user)
-        participant.delete()
+        if user != request.user:
+            participant = Participant.objects.get(team=team_target, user=user)
+            participant.delete()
         return redirect("team", pk)
     initial_values = {"name": team_target.name, "description": team_target.description}
     context["form"] = MakeTeamForm(initial=initial_values)
