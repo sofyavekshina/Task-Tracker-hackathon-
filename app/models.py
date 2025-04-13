@@ -17,14 +17,14 @@ class Participant(models.Model):
     user = models.ForeignKey(to=User, on_delete=models.CASCADE)
     team = models.ForeignKey(to=Team, on_delete=models.CASCADE)
 
-#class Status(models.Model):
-    #name = models.CharField(max_length = 32)
+class Status(models.Model):
+    name = models.CharField(max_length = 32)
     #color
 
 class Task(models.Model):
     name = models.CharField(max_length = 50)
     description = models.CharField(max_length = 200)
-    #status = models.ForeignKey(to=Status, on_delete=models.NULL, null = True)
+    status = models.ForeignKey(to=Status, on_delete=models.SET_NULL, null = True)
     deadline = models.DateTimeField()
     assignee = models.ForeignKey(to = User, on_delete=models.SET_NULL, null = True)
     team = models.ForeignKey(to = Team, on_delete=models.CASCADE) 

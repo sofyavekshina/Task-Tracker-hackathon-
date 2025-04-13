@@ -1,6 +1,6 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
-from .models import User, Team, Task, Stat
+from .models import User, Team, Task, Status, Participant
 
 
 class UserRegistrationForm(UserCreationForm):
@@ -38,10 +38,15 @@ class MakeTaskForm(forms.Form):
         required=False,
         label="Крайний срок",
         input_formats=['Y-m-d'])
-    assignee = forms.ModelChoiceField(queryset=User.objects.all(), label="Назначить работника")
+    assignee = forms.ModelChoiceField(queryset=User.objects.none(), label="Назначить работника")
     class Meta:
         model = Task
         fields = ["name", "description", "assignee", "deadline"]
+
+    def __init__(self, *args, **kwargs):
+        team = kwargs.pop('team', None)
+        super().__init__(*args, **kwargs)
+        self.fields['assignee'].queryset = User.objects.filter(participant__team=team)
 
 class MakeStatusForm(forms.Form):
     name = forms.CharField(max_length=64, required=True, label="Name")
