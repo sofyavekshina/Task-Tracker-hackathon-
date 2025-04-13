@@ -11,4 +11,6 @@
       <li>{{ user }}</li>
     {% endfor %}
   </ul>
+  <hr>
+  <a href="{% url 'task_list' team.id %}">Посмотреть задачи</a>
 {% endblock %}

@@ -1,18 +1,19 @@
 from django.contrib.admin.views.decorators import staff_member_required
 from django.core.handlers.wsgi import WSGIRequest
-
+import json
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.views import LoginView
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.db.models import Q
+from django.http import HttpResponse, JsonResponse, HttpRequest, Http404
 from rest_framework import viewsets
 
 from app.serializers import TeamSerializer, UserSerializer
 from app.permissions import IsStaff, IsStaffOrReadOnly
-from app.forms import UserRegistrationForm, MakeTeamForm
-from app.models import Team, Participant, User
+from app.forms import UserRegistrationForm, MakeTeamForm, MakeTaskForm, MakeStatusForm
+from app.models import Team, Participant, User, Task, Status, Comment
 
 
 def get_menu_context(user: User):
@@ -63,10 +64,8 @@ def register(request: WSGIRequest):
         if form.is_valid():
             user = form.save(commit=False)
             user.save()
-            login(
-                request, user
-            )  # Автоматически авторизуем пользователя после регистрации
-            return redirect("home")  # Редирект на главную страницу
+            login(request, user)
+            return redirect("home")
     else:
         form = UserRegistrationForm()
         context["form"] = form
@@ -83,7 +82,6 @@ class CustomLoginView(LoginView):
 @login_required
 @staff_member_required
 def mod_assign(request: WSGIRequest):
-
     if not request.user.is_admin and not request.user.is_superuser:
         redirect("")
     context = {"menu": get_menu_context(request.user)}
@@ -104,7 +102,7 @@ def mod_assign(request: WSGIRequest):
 def profile(request: WSGIRequest):
     context = {"menu": get_menu_context(request.user)}
     if request.method == "GET":
-        pass
+        context["tasks"] = Task.objects.filter(assignee=request.user)
     elif request.method == "POST":
         pass
     return render(request, "registration/profile.html", context)
@@ -196,3 +194,131 @@ def team(request: WSGIRequest, pk: int):
         True if request.user == team_target.owner or request.user.is_staff else False
     )
     return render(request, "team.html", context)
+
+
+def task_list(request, id):
+    context = {"menu": get_menu_context()}
+    team = Team.objects.get(id=id)
+    tasks = Task.objects.filter(team=team)
+    context["tasks"] = tasks
+    context["id"] = id
+    return render(request, "tasks/view_tasklist.html", context)
+
+
+def view_task(request, id):
+    context = {"menu": get_menu_context()}
+    task = Task.objects.get(id=id)
+    context["task"] = task
+    context["id"] = id
+    return render(request, "tasks/view_task.html", context)
+
+
+def create_task(request, id):
+    context = {"menu": get_menu_context()}
+    team = Team.objects.get(id=id)
+    if request.method == "POST":
+        assignee_id = request.POST.get("assignee")
+        status_id = request.POST.get("status")
+        task = Task(
+            name=request.POST.get("name"),
+            description=request.POST.get("description"),
+            assignee=User.objects.get(id=assignee_id),
+            deadline=request.POST.get("deadline"),
+            team=team,
+            status=Status.objects.get(id=status_id),
+        )
+        task.save()
+        return redirect(f"/team/{id}/tasks")
+    context["form"] = MakeTaskForm(team=team)
+    return render(request, "tasks/create_task.html", context)
+
+
+def edit_task(request, id):
+    team = Task.objects.get(id=id).team
+    context = {"menu": get_menu_context()}
+    task = Task.objects.get(id=id)
+    context["task"] = Task.objects.get(id=id)
+    if request.method == "POST":
+        if request.POST.get("action") == "delete":
+            task.delete()
+            return redirect("/accounts/profile/")
+        task.name = request.POST.get("name")
+        task.description = request.POST.get("description")
+        assignee_id = request.POST.get("assignee")
+        task.assignee = User.objects.get(id=assignee_id)
+        task.deadline = request.POST.get("deadline")
+        status_id = request.POST.get("status")
+        task.status = Status.objects.get(id=status_id)
+        task.save()
+        return redirect("/accounts/profile/")
+
+    initial_values = {
+        "name": task.name,
+        "description": task.description,
+        "assignee": task.assignee,
+        "deadline": task.deadline,
+        "status": task.status,
+    }
+    context["form"] = MakeTaskForm(initial=initial_values, team=team)
+    return render(request, "tasks/edit_task.html", context)
+
+
+def view_comments(request, id):
+    context = {"menu": get_menu_context()}
+    task = Task.objects.get(id=id)
+    forms = Comment.objects.filter(task=task)
+    context["forms"] = forms
+    context["id"] = id
+    if request.method == "POST":
+        try:
+            data = json.loads(request.body)
+            task = Task.objects.get(id=id)
+            comm = Comment(text=data["text"], author=request.user, task=task)
+            comm.save()
+            return JsonResponse({"message": "Данные успешно приняты!"})
+        except json.JSONDecodeError:
+            return JsonResponse({"error": "Неверный JSON"}, status=400)
+    return render(request, "tasks/comments.html", context)
+
+
+def create_status(request):
+    context = {"menu": get_menu_context()}
+    if request.method == "POST":
+        status = Status(
+            name=request.POST.get("name"),
+        )
+        status.save()
+        return redirect(f"/statuses")
+    context["form"] = MakeStatusForm()
+    return render(request, "status/create_status.html", context)
+
+
+def status_list(request):
+    context = {"menu": get_menu_context()}
+    statuses = Status.objects.all()
+    context["statuses"] = statuses
+    return render(request, "status/view_statuslist.html", context)
+
+
+def view_status(request, id):
+    context = {"menu": get_menu_context()}
+    status = Status.objects.get(id=id)
+    context["status"] = status
+    context["id"] = id
+    return render(request, "status/view_status.html", context)
+
+
+def edit_status(request, id):
+    context = {"menu": get_menu_context()}
+    status = Status.objects.get(id=id)
+    context["status"] = Status.objects.get(id=id)
+    if request.method == "POST":
+        if request.POST.get("action") == "delete":
+            status.delete()
+            return redirect("/statuses")
+        status.name = request.POST.get("name")
+        status.save()
+        return redirect("/statuses")
+    initial_values = {"name": status.name}
+    context["form"] = MakeStatusForm(initial=initial_values)
+    return render(request, "status/edit_status.html", context)

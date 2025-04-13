@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block extra_js %}
+    {% load static %}
+    <script src="{% static 'js/edit_team.js' %}"></script>
+{% endblock %}
+
+{% block content %}
+    <h1>Редактирование Задачи</h1>
+
+    <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="hidden" id="hiddenField" name="items" />
+    <button name="action" type="submit" value="submit">Изменить задачу</button>
+    <button name="action" type="delete" value="delete">Удалить задачу</button>
+    </form>
+{% endblock %}
