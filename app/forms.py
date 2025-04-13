@@ -39,6 +39,7 @@ class MakeTaskForm(forms.Form):
         label="Крайний срок",
         input_formats=['Y-m-d'])
     assignee = forms.ModelChoiceField(queryset=User.objects.none(), label="Назначить работника")
+    status = forms.ModelChoiceField(queryset=Status.objects.all(), label="Установить статус")
     class Meta:
         model = Task
         fields = ["name", "description", "assignee", "deadline"]

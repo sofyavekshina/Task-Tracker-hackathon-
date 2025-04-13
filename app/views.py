@@ -138,10 +138,11 @@ def create_task(request, id):
     team = Team.objects.get(id = id)
     if request.method == "POST":
         assignee_id = request.POST.get("assignee")
+        status_id = request.POST.get("status")
         task = Task(
             name=request.POST.get("name"), description=request.POST.get("description"), 
             assignee = User.objects.get(id = assignee_id), deadline = request.POST.get("deadline"),
-            team = team
+            team = team, status = Status.objects.get(id = status_id)
         )
         task.save()
         return redirect(f"/team/{id}/tasks")
@@ -162,11 +163,13 @@ def edit_task(request, id):
         assignee_id = request.POST.get("assignee")
         task.assignee = User.objects.get(id = assignee_id)
         task.deadline = request.POST.get("deadline")
+        status_id = request.POST.get("status")
+        task.status = Status.objects.get(id = status_id)
         task.save()
         return redirect("/accounts/profile/")     # <- !!!
     
     initial_values = {"name": task.name, "description": task.description,
-                    "assignee" : task.assignee, "deadline" : task.deadline
+                    "assignee" : task.assignee, "deadline" : task.deadline, "status" : task.status,
             }
     context["form"] = MakeTaskForm(initial=initial_values, team = team)
     return render(request, "tasks/edit_task.html", context)
