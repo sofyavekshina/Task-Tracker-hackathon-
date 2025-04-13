@@ -35,7 +35,7 @@ def get_menu_context(user: User):
         ("Создать команду", reverse("create_team")),
     ]
     if user.is_staff:
-        links.append("Все команды", reverse("all_teams"))
+        links.append(("Все команды", reverse("all_teams")))
     return links
 
 
@@ -197,8 +197,9 @@ def edit_team(request: WSGIRequest, id: int):
             return redirect("team", id)
         user = User.objects.get(username=request.POST.get("action"))
         if user != request.user:
-            participant = Participant.objects.get(team=team_target, user=user)
-            participant.delete()
+            if len(Participant.objects.filter(team=team_target, user=user)) < 1:
+                participant = Participant.objects.get(team=team_target, user=user)
+                participant.delete()
         return redirect("team", id)
     initial_values = {"name": team_target.name, "description": team_target.description}
     context["form"] = MakeTeamForm(initial=initial_values)
