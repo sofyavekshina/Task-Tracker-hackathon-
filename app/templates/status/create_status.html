@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% block content %}
-    <h1>Создание Задачи</h1>
-    <form method="post">
+  <h1>Создание Статуса</h1>
+  <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Создать</button>
-    </form>
+  </form>
 {% endblock %}
