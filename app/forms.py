@@ -6,7 +6,7 @@ from datetime import datetime
 
 
 class UserRegistrationForm(UserCreationForm):
-    username = forms.CharField(required=True, label="Username")
+    username = forms.CharField(required=True, label="Имя пользователя")
     email = forms.EmailField(required=True, label="Email")
     first_name = forms.CharField(required=True, label="Имя")
     last_name = forms.CharField(required=True, label="Фамилия")
@@ -24,9 +24,9 @@ class UserRegistrationForm(UserCreationForm):
 
 
 class MakeTeamForm(forms.Form):
-    name = forms.CharField(max_length=64, required=True, label="Name")
+    name = forms.CharField(max_length=64, required=True, label="Название")
     description = forms.CharField(
-        widget=forms.Textarea(attrs={"rows": 5}), required=True, label="Description"
+        widget=forms.Textarea(attrs={"rows": 5}), required=True, label="Описание"
     )
 
     class Meta:
