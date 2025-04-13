@@ -3,7 +3,7 @@
   <h1>{{ team.name }}</h1>
   <p>{{ team.description }}</p>
   <span>{{ team.creation_date }}</span>
-  <a href="{% url 'edit_team' team.id %}">Edit</a>
+  <a href="{% url 'edit_team' team.id %}" class = "button-link-redirect">Edit</a>
   <ul>
     {% for user in users %}
       <li>{{ user }}</li>
