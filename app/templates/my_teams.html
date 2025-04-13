@@ -9,9 +9,9 @@
     </thead>
     <tbody>
       {% for team in teams %}
-        <th scope="row">
+        <td scope="row">
           <a href="{% url 'team' team.id %}">{{ team.name }}</a>
-        </th>
+        </td>
         <td>{{ team.creation_date }}</td>
       {% endfor %}
     </tbody>

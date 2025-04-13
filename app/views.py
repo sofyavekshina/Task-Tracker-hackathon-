@@ -16,7 +16,7 @@ from app.models import Team, Participant, User
 
 
 def get_menu_context(user: User):
-    return [
+    links = [
         (
             "Home",
             reverse("home"),
@@ -26,8 +26,10 @@ def get_menu_context(user: User):
             reverse("teams"),
         ),
         ("Create Team", reverse("create_team")),
-        (("All Teams", reverse("all_teams")) if user.is_staff else (None, None)),
     ]
+    if user.is_staff:
+        links.append("All Teams", reverse("all_teams"))
+    return links
 
 
 class TeamViewSet(viewsets.ModelViewSet):
