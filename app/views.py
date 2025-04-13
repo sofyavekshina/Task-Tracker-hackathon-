@@ -25,17 +25,17 @@ from app.models import Team, Participant, User, Task, Status, Comment
 def get_menu_context(user: User):
     links = [
         (
-            "Home",
+            "Главная",
             reverse("home"),
         ),
         (
-            "My Teams",
+            "Мои Команды",
             reverse("teams"),
         ),
-        ("Create Team", reverse("create_team")),
+        ("Создать команду", reverse("create_team")),
     ]
     if user.is_staff:
-        links.append(("All Teams", reverse("all_teams")))
+        links.append("Все команды", reverse("all_teams"))
     return links
 
 

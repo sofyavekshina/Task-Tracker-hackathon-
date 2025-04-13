@@ -52,7 +52,7 @@ class MakeTaskForm(forms.Form):
         queryset=User.objects.none(), label="Назначить работника"
     )
     status = forms.ModelChoiceField(
-        queryset=Status.objects.all(), label="Установить статус"
+        queryset=Status.objects.filter(), label="Установить статус"
     )
 
     class Meta:

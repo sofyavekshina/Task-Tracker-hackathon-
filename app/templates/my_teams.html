@@ -3,16 +3,18 @@
   <table class="table">
     <thead>
       <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Creation Date</th>
+        <th scope="col">Название</th>
+        <th scope="col">Дата создания</th>
       </tr>
     </thead>
     <tbody>
       {% for team in teams %}
-        <th scope="row">
+      <tr>
+        <td scope="row">
           <a href="{% url 'team' team.id %}">{{ team.name }}</a>
-        </th>
+        </td>
         <td>{{ team.creation_date }}</td>
+      </tr>
       {% endfor %}
     </tbody>
   </table>

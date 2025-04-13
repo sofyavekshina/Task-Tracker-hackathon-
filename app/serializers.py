@@ -15,7 +15,6 @@ class CommentSerializer(serializers.ModelSerializer):
 
 
 class TaskSerializer(serializers.ModelSerializer):
-    comments = CommentSerializer(many=True, read_only=True)
 
     class Meta:
         model = Task
@@ -24,7 +23,6 @@ class TaskSerializer(serializers.ModelSerializer):
             "name",
             "description",
             "status",
-            "comments",
             "deadline",
             "assignee",
             "team",
@@ -32,17 +30,15 @@ class TaskSerializer(serializers.ModelSerializer):
 
 
 class StatusSerializer(serializers.ModelSerializer):
-    tasks = TaskSerializer(many=True, read_only=True)
 
     class Meta:
         model = Status
-        fields = ["id", "name", "tasks", "team"]
+        fields = ["id", "name", "team"]
 
 
 class TeamSerializer(serializers.ModelSerializer):
-    statuses = StatusSerializer(many=True, read_only=True)
     users = UserSerializer(many=True, read_only=True)
 
     class Meta:
         model = Team
-        fields = ["id", "name", "description", "users", "statuses", "creation_date"]
+        fields = ["id", "name", "description", "users", "creation_date"]

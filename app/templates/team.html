@@ -2,18 +2,22 @@
 {% block content %}
   <h1>{{ team.name }}</h1>
   <p>{{ team.description }}</p>
-  <span>{{ team.creation_date }}</span>
+  <hr>
+  <p>Дата создания: <span>{{ team.creation_date }}</span></p>
+  <hr>
   {% if access %}
-    <a href="{% url 'edit_team' team.id %}">Edit</a>
+    <a href="{% url 'edit_team' team.id %}"  class="button-link">Edit</a>
   {% endif %}
+  <hr>
+  <h4>Участники:</h4>
   <ul>
     {% for user in users %}
       <li>{{ user }}</li>
     {% endfor %}
   </ul>
   <hr />
-  <a href="{% url 'create_task' team.id %}">Создать задачу</a>
-  <a href="{% url 'create_status' team.id %}">Добавить статус</a>
+  <a href="{% url 'create_task' team.id %}"  class="button-link">Создать задачу</a>
+  <a href="{% url 'create_status' team.id %}" class="button-link">Добавить статус</a>
   <div class="container px-4 text-center">
     <div class="row gx-5">
       {% for status in statuses %}

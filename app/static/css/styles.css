@@ -1,0 +1,78 @@
+/* Основной стиль страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #E4E5EA !important; /* Светлый фон */
+    margin: 0;
+    padding: 0 2rem;
+}
+
+/* Заголовки */
+p, small, span, li, h1, h2, h3, h4, h5, h6 {
+    color: #0C151C !important; /* Темный коричневый для заголовков */
+    margin-bottom: 1rem;
+}
+
+/* Стиль для кнопок */
+button, input[type="submit"] {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    background-color: #6B99C3;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 6px !important;
+    transition: background-color 0.2s;
+}
+
+button:hover, input[type="submit"]:hover {
+    background-color: #16354D; /* Цвет фона при наведении */
+}
+
+
+
+
+/* Ссылки как кнопки */
+a.button-link {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    margin: 0.5rem 0;
+    background-color: #6B99C3; 
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: background-color 0.2s;
+}
+
+a.button-link:hover {
+    background-color: #16354D;
+}
+/* Таблицы */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0;
+    background-color: #E4E5EA;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 10px #D2D2D4;
+}
+
+th, td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid #627281;
+}
+
+th {
+    background-color: #6B99C3 !important;
+    color: #FFFFFF !important;
+    font-weight: bold;
+}
+
+/* Дата */
+input[type="date"] {
+    padding: 0.5rem;
+    border: 1px solid #16354D;
+    border-radius: 4px;
+}
