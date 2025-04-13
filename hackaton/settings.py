@@ -133,3 +133,11 @@ REST_FRAMEWORK = {
         "rest_framework.permissions.IsAuthenticatedOrReadOnly",
     ],
 }
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = 'etoprostoyatakaya@gmail.com'  # не обращайте внимание, я эту почту создавала, когда мне было 11 лет 
+EMAIL_HOST_PASSWORD = 'beotre78'  # Пожалуйста, не взламывайте меня :(
+DEFAULT_FROM_EMAIL = 'TaskTracker <etoprostoyatakaya@gmail.com>'

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{ status.name }}</h1>
+    <hr>
+    <a href="{% url 'edit_status' id=id %}">Редактировать задачу</a>
+{% endblock %}

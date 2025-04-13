@@ -8,7 +8,8 @@ from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.db.models import Q
 from rest_framework import viewsets
-
+from django.core.mail import send_mail
+from django.http import HttpResponse
 from app.serializers import TeamSerializer, UserSerializer
 from app.permissions import IsStaff, IsStaffOrReadOnly
 from app.forms import UserRegistrationForm, MakeTeamForm
@@ -66,6 +67,7 @@ def register(request: WSGIRequest):
             login(
                 request, user
             )  # Автоматически авторизуем пользователя после регистрации
+            send_email(request)
             return redirect("home")  # Редирект на главную страницу
     else:
         form = UserRegistrationForm()
@@ -196,3 +198,18 @@ def team(request: WSGIRequest, pk: int):
         True if request.user == team_target.owner or request.user.is_staff else False
     )
     return render(request, "team.html", context)
+
+
+@login_required
+def send_email(request):
+    try:
+        send_mail(
+            subject='Добро пожаловать в TaskTracker!',
+            message='Спасибо за регистрацию!',
+            from_email=None,
+            recipient_list=[request.user.email],
+            fail_silently=False,  # Выводить ошибки, если отправка не удалась
+        )
+        return HttpResponse("Письмо отправлено!")
+    except Exception as er:
+        return HttpResponse(f"Ошибка: {er}")

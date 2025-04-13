@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div>
+        <input type="text" name = "text">
+        <button onclick="Send( {{id}} )">Отправить</button>
+    </div>
+    <hr>
+    {% for form in forms %}
+        <div>
+            <h4>f{{form.author}}</h4>
+            <h5>{{form.text}}</h5>
+            <small>f{{form.time}}</small>
+        </div>
+        <hr>
+    {% empty %}
+    <li class="list-group-item">Здесь пока нет комментариев</li>
+    {% endfor %}
+
+
+    <script>
+        function getCSRFToken() {
+            const cookieValue = document.cookie
+                .split('; ')
+                .find(row => row.startsWith('csrftoken='))
+                ?.split('=')[1];
+            
+            if (!cookieValue) {
+                console.error('CSRF token not found in cookies');
+            }
+            return cookieValue;
+        }       
+
+        function Send(id) {
+            const data = {
+                text: document.querySelector('input[name="text"]').value
+            };
+        
+            fetch(window.location.pathname, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': getCSRFToken()
+                },
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                if (!response.ok) {
+                    return response.text().then(text => {
+                        throw new Error(`Server responded with ${response.status}: ${text}`);
+                    });
+                }
+                return response.json();
+            })
+            .then(result => {
+                console.log('Success:', result);
+                location.reload();
+            })
+            .catch(error => {
+                console.error('Full Error:', error);
+            });
+        }
+    </script>
+{% endblock %}
