@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth import views as login_views
-from django.urls import path
+from django.urls import path, include
 from app import views
 
 urlpatterns = [
@@ -16,4 +16,5 @@ urlpatterns = [
     path("team/all", views.all_team, name="all_teams"),
     path("team/create/", views.create_team, name="create_team"),
     path("team/<int:pk>/edit", views.edit_team, name="edit_team"),
+    path("api/", include("app.urls")),
 ]

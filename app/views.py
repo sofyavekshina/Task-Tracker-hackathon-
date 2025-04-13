@@ -6,7 +6,10 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import render, redirect
 from django.urls import reverse
 from django.db.models import Q
+from rest_framework import viewsets
 
+from app.serializers import TeamSerializer, UserSerializer
+from app.permissions import IsStaff, IsStaffOrReadOnly
 from app.forms import UserRegistrationForm, MakeTeamForm
 from app.models import Team, Participant, User
 
@@ -22,17 +25,25 @@ def get_menu_context(user: User):
             reverse("teams"),
         ),
         ("Create Team", reverse("create_team")),
-        (
-            (
-                (
-                    "All Teams",
-                    (reverse("all_teams") if user.is_staff else None),
-                )
-            )
-            if not user.is_anonymous
-            else (None, None)
-        ),
+        (("All Teams", reverse("all_teams")) if user.is_staff else (None, None)),
     ]
+
+
+class TeamViewSet(viewsets.ModelViewSet):
+    serializer_class = TeamSerializer
+
+    def get_queryset(self):
+        user = self.request.user
+        if user.is_staff:
+            return Team.objects.all()
+        else:
+            return Team.objects.filter(users=user)
+
+
+class UserViewSet(viewsets.ModelViewSet):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [IsStaff]
 
 
 def logout_user(request: WSGIRequest):
@@ -113,7 +124,9 @@ def create_team(request: WSGIRequest):
     context = {"menu": get_menu_context(request.user)}
     if request.method == "POST":
         team = Team(
-            name=request.POST.get("name"), description=request.POST.get("description")
+            name=request.POST.get("name"),
+            description=request.POST.get("description"),
+            owner=request.user,
         )
         team.save()
         if not request.user.is_staff or not "no_users" in request.POST:
