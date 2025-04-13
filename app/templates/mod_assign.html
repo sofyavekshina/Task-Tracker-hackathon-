@@ -21,7 +21,7 @@
     </thead>
     <tbody>
       {% for mod in moderators %}
-        <th scope="row">{{ mod.username }}</th>
+        <td scope="row">{{ mod.username }}</td>
         {% if mod.is_admin %}
           <td>Admin</td>
         {% elif mod.is_moderator %}
