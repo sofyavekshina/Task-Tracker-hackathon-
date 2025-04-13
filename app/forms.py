@@ -6,8 +6,8 @@ from datetime import datetime
 
 
 class UserRegistrationForm(UserCreationForm):
-    username = forms.CharField(required=True, label="Username")
-    email = forms.EmailField(required=True, label="Email")
+    username = forms.CharField(required=True, label="Ник")
+    email = forms.EmailField(required=True, label="Эл. почта")
     first_name = forms.CharField(required=True, label="Имя")
     last_name = forms.CharField(required=True, label="Фамилия")
 
@@ -24,9 +24,9 @@ class UserRegistrationForm(UserCreationForm):
 
 
 class MakeTeamForm(forms.Form):
-    name = forms.CharField(max_length=64, required=True, label="Name")
+    name = forms.CharField(max_length=64, required=True, label="Название")
     description = forms.CharField(
-        widget=forms.Textarea(attrs={"rows": 5}), required=True, label="Description"
+        widget=forms.Textarea(attrs={"rows": 5}), required=True, label="Описание"
     )
 
     class Meta:
@@ -35,7 +35,7 @@ class MakeTeamForm(forms.Form):
 
 
 class MakeTaskForm(forms.Form):
-    name = forms.CharField(max_length=50, required=True, label="Имя")
+    name = forms.CharField(max_length=50, required=True, label="Название")
     description = forms.CharField(
         widget=forms.Textarea(attrs={"rows": 5}), required=True, label="Описание"
     )
@@ -66,7 +66,7 @@ class MakeTaskForm(forms.Form):
 
 
 class MakeStatusForm(forms.Form):
-    name = forms.CharField(max_length=64, required=True, label="Name")
+    name = forms.CharField(max_length=64, required=True, label="Название")
     # color
 
     class Meta:

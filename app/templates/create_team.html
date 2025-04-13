@@ -5,7 +5,7 @@
     {% csrf_token %}
     {{ form.as_p }}
     {% if user.is_staff %}
-      <label for="checkbox_id">No users?</label>
+      <label for="checkbox_id">Нет пользователей?</label>
       <input type="checkbox" id="checkbox_id" name="no_users" value="no_users" /><br />
     {% endif %}
     <button type="submit">Создать команду</button>
