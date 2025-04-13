@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div>
+        <a href="{% url 'create_status' %}">Добавить новый статус</a>
+    </div>
+    <hr>
+    {% for status in statuses %}
+        <div>
+            <a href="{% url 'view_status' status.id %}">{{ status.name }}</a>
+        </div>
+        <hr>
+    {% empty %}
+    <li class="list-group-item">Пока еще нет статусов</li>
+    {% endfor %}
+{% endblock %}

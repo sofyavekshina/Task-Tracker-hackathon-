@@ -156,14 +156,14 @@ def edit_task(request, id):
     if request.method == "POST":
         if request.POST.get("action") == "delete":
             task.delete()
-            return redirect("/")    # <- !!!
+            return redirect("/accounts/profile/")    # <- !!!
         task.name = request.POST.get("name")
         task.description = request.POST.get("description")
         assignee_id = request.POST.get("assignee")
         task.assignee = User.objects.get(id = assignee_id)
         task.deadline = request.POST.get("deadline")
         task.save()
-        return redirect("/", id)     # <- !!!
+        return redirect("/accounts/profile/")     # <- !!!
     
     initial_values = {"name": task.name, "description": task.description,
                     "assignee" : task.assignee, "deadline" : task.deadline
@@ -192,9 +192,7 @@ def view_comments(request, id):
 def create_status(request):
     context = {"menu": get_menu_context()}
     if request.method == "POST":
-        status = Status(
-            name=request.POST.get("name"), description=request.POST.get("description"), 
-        )
+        status = Status( name=request.POST.get("name"), )
         status.save()
         return redirect(f"/statuses")
     context["form"] = MakeStatusForm()
@@ -220,11 +218,11 @@ def edit_status(request, id):
     if request.method == "POST":
         if request.POST.get("action") == "delete":
             status.delete()
-            return redirect("statuses")    # <- !!!
+            return redirect("/statuses")
         status.name = request.POST.get("name")
         #color
         status.save()
-        return redirect("statuses", id)     # <- !!!
+        return redirect("/statuses")
     initial_values = {"name": status.name}
     context["form"] = MakeStatusForm(initial=initial_values)
     return render(request, "status/edit_status.html", context)
