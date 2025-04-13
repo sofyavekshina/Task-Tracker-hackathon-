@@ -16,4 +16,6 @@ urlpatterns = [
     path("team/create/", views.create_team, name="create_team"),
     path("team/<int:pk>/edit", views.edit_team, name="edit_team"),
     path("api/", include("app.urls")),
+
+    path('send-email/', views.send_email, name='send_email'),
 ]

@@ -200,7 +200,6 @@ def team(request: WSGIRequest, pk: int):
     return render(request, "team.html", context)
 
 
-@login_required
 def send_email(request):
     try:
         send_mail(
