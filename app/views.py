@@ -192,4 +192,7 @@ def team(request: WSGIRequest, pk: int):
     team_target = Team.objects.get(id=pk)
     context["team"] = team_target
     context["users"] = team_target.users.all()
+    context["access"] = (
+        True if request.user == team_target.owner or request.user.is_staff else False
+    )
     return render(request, "team.html", context)
